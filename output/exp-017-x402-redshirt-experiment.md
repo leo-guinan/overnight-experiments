@@ -1,303 +1,298 @@
 # Experiment: x402-redshirt-experiment
 **ID:** exp-017
-**Started:** 2026-03-05T04:40:26.908Z
+**Started:** 2026-03-05T04:40:40.061Z
 **Type:** infrastructure
 
 ---
 
-SPEC: x402 PAYMENT INTEGRATION FOR REDSHIRTAI
+Spec: x402 Agent-to-Agent Payments for RedshirtAI
 
 Goal  
-Enable agent-to-agent payments so AI agents can directly purchase RedshirtAI API calls without pre-issued API keys.
+Allow autonomous agents to pay for RedshirtAI API usage without pre-issued API keys by using an HTTP 402 payment flow.
 
-Principle  
-Return an HTTP 402 response that includes a machine-readable payment request. The calling agent can choose to pay on-chain and retry the request with a proof of payment.
+Initial Scope  
+Only one endpoint is enabled for x402 to validate the flow end‑to‑end.
 
-1. First Endpoint to Support x402
-
-Endpoint: POST /v1/tasks/run
+Endpoint to Enable First  
+POST /v1/run
 
 Reason:
-- This is the core execution endpoint for RedshirtAI.
-- It represents the highest value API call (compute + orchestration).
-- Agents invoking RedshirtAI for autonomous work will most likely hit this endpoint first.
-- Limiting x402 to one endpoint reduces complexity for the initial rollout.
+- It is the core execution endpoint agents already call.
+- Pricing is naturally per request.
+- Easy to meter.
+- Low risk if abused compared to stateful endpoints.
+- Demonstrates immediate value for agent marketplaces.
 
-Example request (current):
+Authentication Modes (coexist)
 
-POST /v1/tasks/run  
-Headers  
-X-Api-Key: sk_...
+1) Existing mode  
+Header:  
+X-Api-Key: <key>
 
-Body  
-{ task: "analyze site structure", url: "..." }
+2) Agent payment mode  
+Payment headers instead of API key.
 
-New behavior:
-If no valid API key OR agent mode enabled → return payment challenge (402).
+Flow Overview
 
-------------------------------------------------
+1) Agent calls API
+POST /v1/run
 
-2. Payment Wall Behavior
+Without payment proof.
 
-If request has no valid X-Api-Key and no valid payment proof:
+2) Server responds with HTTP 402 Payment Required
 
-Return HTTP 402.
+The response includes:
+- price
+- token
+- chain
+- payTo address
+- payment memo
+- payment method
 
-Headers
+3) Agent evaluates:
+- Is price acceptable?
+- Does wallet support chain/token?
+
+4) Agent sends on-chain payment.
+
+5) Agent retries request with payment proof header.
+
+6) Middleware verifies payment on-chain.
+
+7) Request proceeds.
+
+HTTP 402 Response Format
+
+Status:
+402 Payment Required
+
+Headers:
 Content-Type: application/json
 
-Body
+Body:
 
 {
   "error": "payment_required",
-  "version": "x402-0.1",
   "payment": {
-    "network": "base",
-    "currency": "USDC",
-    "amount": "0.05",
-    "receiver": "0x40ecf0044f7354207564d8ee25da73d300bcb78b",
-    "resource": "/v1/tasks/run",
-    "description": "RedshirtAI task execution",
-    "nonce": "c7b18c9e4e",
-    "expiry": 1710000000
+    "scheme": "x402",
+    "chain": "base",
+    "token": "USDC",
+    "amount": "0.01",
+    "recipient": "0x40ecf0044f7354207564d8ee25da73d300bcb78b",
+    "memo": "redshirt-run",
+    "payment_id": "pay_7d9f2a",
+    "expires_at": 1731100000
   }
 }
 
-Fields
+Field meanings
 
-network  
-Chain name. Base chosen for cheap L2 settlement.
+scheme  
+Protocol identifier.
 
-currency  
-Token to pay with (USDC).
+chain  
+Network where payment must be sent.
+
+token  
+Accepted token.
 
 amount  
-Price for the request.
+Price for this request.
 
-receiver  
-MetaSPN wallet receiving payment.
+recipient  
+Merchant wallet.
 
-resource  
-Endpoint being purchased.
+memo  
+Human-readable descriptor.
 
-nonce  
-Unique ID for replay protection.
+payment_id  
+Unique identifier for this payment request.
 
-expiry  
-Unix timestamp when payment request expires.
+expires_at  
+Epoch expiry to prevent replay.
 
-------------------------------------------------
-
-3. Agent Decision Flow
-
-Agent receives 402.
+How the Agent Decides to Pay
 
 Agent logic:
 
-1. Parse JSON
-2. Confirm payment network supported
-3. Confirm price < budget
-4. Submit payment
-5. Retry request with proof
+1) Detect 402 status code
+2) Parse JSON
+3) Validate:
+   - supported chain
+   - supported token
+   - price within budget
+4) Send payment transaction
+5) Capture tx hash
+6) Retry request with header:
 
-Agent payment:
+X-Payment-Tx: <transaction_hash>
+X-Payment-Id: <payment_id>
 
-Send USDC transfer on Base.
+Server verifies the tx.
 
-to: receiver  
-amount: amount  
-memo/data: nonce
+Crypto Choice
 
-Retry request with header:
-
-X-Payment-Tx: 0xTRANSACTION_HASH
-
-Example retry:
-
-POST /v1/tasks/run
-
-Headers
-X-Payment-Tx: 0xabc123...
-
-Body unchanged.
-
-------------------------------------------------
-
-4. Server Payment Verification
-
-Server checks:
-
-1. Query Base RPC
-2. Verify tx exists
-3. Verify:
-   - to == receiver
-   - amount >= required
-   - memo or event contains nonce
-4. Ensure tx not previously used.
-
-If valid:
-Allow request.
-
-------------------------------------------------
-
-5. Crypto + Chain Choice
-
-Stablecoin: USDC  
+Token: USDC  
 Chain: Base
 
 Reasons
 
 Base:
-- extremely low fees
-- fast confirmation
-- widely used by AI agent infra
-- Coinbase-backed reliability
+- Low fees
+- Fast confirmation
+- Popular for agent payments
+- Already used by Felix
+- EVM compatible
 
 USDC:
-- stable price
-- widely available
-- avoids volatile pricing
-- native on Base
+- Stable pricing
+- Widely supported
+- Good liquidity
+- Avoids volatile pricing logic
 
-Alternatives considered:
-- ETH (volatile)
-- Solana (less EVM compatibility)
-- Lightning (not widely integrated for agents)
+Recipient Wallet
 
-------------------------------------------------
+0x40ecf0044f7354207564d8ee25da73d300bcb78b
 
-6. Minimum Viable Implementation (~50 lines)
+Payment Verification Rules
 
-Pseudocode (Node/Express style)
+Middleware validates:
 
-function paymentMiddleware(req, res, next) {
+1) Transaction exists
+2) Sent to recipient wallet
+3) Token = USDC
+4) Amount ≥ required price
+5) Chain = Base
+6) Payment not previously consumed
+7) Memo or payment_id matches
+
+Accepted Proof Header
+
+X-Payment-Tx: 0xabc...
+X-Payment-Id: pay_7d9f2a
+
+Minimum Viable Implementation (~50 lines)
+
+Concept:
+- Middleware checks API key.
+- If absent → enforce payment.
+- If payment header present → verify via Base RPC.
+
+Pseudocode
+
+```
+const PRICE_USDC = 0.01
+const RECIPIENT = "0x40ecf0044f7354207564d8ee25da73d300bcb78b"
+
+async function paymentMiddleware(req, res, next) {
 
   if (req.headers["x-api-key"]) {
-    if (validateApiKey(req.headers["x-api-key"])) {
-      return next()
-    }
+    return next()
   }
 
   const tx = req.headers["x-payment-tx"]
+  const pid = req.headers["x-payment-id"]
 
   if (!tx) {
     return res.status(402).json({
       error: "payment_required",
-      version: "x402-0.1",
       payment: {
-        network: "base",
-        currency: "USDC",
-        amount: "0.05",
-        receiver: RECEIVER_WALLET,
-        resource: req.path,
-        nonce: generateNonce(),
-        expiry: now() + 600
+        scheme: "x402",
+        chain: "base",
+        token: "USDC",
+        amount: "0.01",
+        recipient: RECIPIENT,
+        payment_id: randomId(),
+        expires_at: now()+300
       }
     })
   }
 
-  const verified = verifyTxOnBase(tx)
+  const receipt = await baseRpc.getTransaction(tx)
 
-  if (!verified) {
-    return res.status(402).json({
-      error: "invalid_payment"
-    })
+  if (!receipt) {
+    return res.status(402).json({error:"payment_not_found"})
   }
 
-  if (txAlreadyUsed(tx)) {
-    return res.status(402).json({
-      error: "payment_replay"
-    })
+  const transfer = decodeERC20Transfer(receipt)
+
+  if (
+    transfer.to.toLowerCase() !== RECIPIENT.toLowerCase() ||
+    transfer.amount < PRICE_USDC
+  ) {
+    return res.status(402).json({error:"invalid_payment"})
   }
 
-  markTxUsed(tx)
+  if (await paymentAlreadyUsed(tx)) {
+    return res.status(402).json({error:"payment_replay"})
+  }
+
+  await markPaymentUsed(tx)
 
   next()
 }
+```
 
-verifyTxOnBase(tx):
-
-txData = baseRpc.getTransaction(tx)
-
-if txData.to != RECEIVER_WALLET  
-  return false
-
-if txData.amount < PRICE  
-  return false
-
-return true
-
-------------------------------------------------
-
-7. End-to-End Experiment
+Experiment to Prove End-to-End Flow
 
 Goal  
-Prove an AI agent can autonomously pay and retry.
+Verify autonomous agents can complete payment + API call without human intervention.
 
-Experiment Setup
+Test Setup
 
-1. RedshirtAI server running with x402 middleware
-2. Agent wallet with small USDC balance
-3. Agent script capable of:
-   - detecting 402
-   - submitting payment
-   - retrying request
+1) Deploy middleware to staging RedshirtAI.
 
-Test Flow
+2) Hardcode price:
+$0.01 USDC.
 
-Step 1  
-Agent calls:
+3) Create simple test agent with:
+- Base wallet
+- RPC access
+- USDC balance.
 
-POST /v1/tasks/run
+Agent behavior
 
-Step 2  
-Server returns 402 payment request.
+1) Call:
+POST /v1/run
 
-Step 3  
-Agent:
+2) Receive 402.
 
-- parses payment object
-- sends USDC transfer on Base
-- gets tx hash
+3) Parse payment object.
 
-Step 4  
-Agent retries request with:
+4) Send USDC transfer to:
+
+0x40ecf0044f7354207564d8ee25da73d300bcb78b
+
+5) Retry request with:
 
 X-Payment-Tx header.
 
-Step 5  
-Server verifies transaction.
-
-Step 6  
-Task executes and returns result.
-
 Success Criteria
 
-- Agent completes full loop automatically
-- Payment verified within <5 seconds
-- No manual intervention
+- Agent completes request in one automated loop.
+- Server logs verified payment.
+- Endpoint executes successfully.
+- No API key required.
 
-------------------------------------------------
+Metrics
+
+Measure:
+
+- 402 → payment time
+- payment verification latency
+- tx confirmation time
+- success rate
+
+If ≥90% automated completion → system validated.
 
 Future Extensions
 
-- Payment channels for batching requests
-- Signed payment receipts instead of raw tx checks
-- Per-token dynamic pricing
-- Multi-endpoint pricing
-- Streaming payments for long-running tasks
-
-------------------------------------------------
-
-Result
-
-This design adds agent-native payments to RedshirtAI with minimal changes:
-
-- single endpoint
-- one middleware
-- one blockchain verification step
-
-and allows any autonomous agent to purchase API calls without human-issued API keys.
+- Streaming payments
+- Prepaid agent balances
+- Payment channels
+- Multiple tokens
+- Dynamic pricing
+- Signed off-chain payment receipts.
 
 ---
-**Completed:** 2026-03-05T04:40:41.599Z
+**Completed:** 2026-03-05T04:40:54.222Z

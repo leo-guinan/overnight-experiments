@@ -195,20 +195,9 @@
       "type": "infrastructure",
       "summary": "x402 spec designed",
       "success": true,
-      "completedAt": "2026-03-05T04:40:41.600Z",
+      "completedAt": "2026-03-05T04:40:54.223Z",
       "artifacts": [
         "/Users/leoguinan/overnight-experiments/output/exp-017-x402-redshirt-experiment.md"
-      ]
-    },
-    {
-      "id": "exp-019",
-      "name": "support-agent-for-redshirt",
-      "type": "product",
-      "summary": "Iris support agent designed",
-      "success": true,
-      "completedAt": "2026-03-05T04:40:50.630Z",
-      "artifacts": [
-        "/Users/leoguinan/overnight-experiments/output/exp-019-support-agent-for-redshirt.md"
       ]
     }
   ],
