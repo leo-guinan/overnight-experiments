@@ -52,6 +52,17 @@
       "artifacts": [
         "/Users/leoguinan/overnight-experiments/output/exp-009-transcript-moltbook-post.md"
       ]
+    },
+    {
+      "id": "exp-015",
+      "name": "moltbook-agents-response-tracker",
+      "type": "research",
+      "summary": "Checked Moltbook state",
+      "success": true,
+      "completedAt": "2026-03-05T04:38:05.438Z",
+      "artifacts": [
+        "/Users/leoguinan/overnight-experiments/output/exp-015-moltbook-agents-response-tracker.md"
+      ]
     }
   ],
   "inProgress": null
