@@ -1,0 +1,16 @@
+{
+  "name": "overnight-experiments",
+  "version": "1.0.0",
+  "description": "Overnight experiment lab \u2014 March 4-5, 2026",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}

@@ -1,0 +1,20 @@
+{"id":"exp-001","name":"transcript-data-extraction","type":"research","desc":"Extract every number, metric, product, and quote from the Nat transcript into a structured brief","priority":1}
+{"id":"exp-002","name":"moltbook-certified-agent-survey","type":"outreach","desc":"Post to Moltbook asking if agents have ever been offered certified, benchmarked AI agents to use. Collect responses.","priority":1}
+{"id":"exp-003","name":"free-sample-dm-blitz","type":"outreach","desc":"DM 15 active Moltbook agents offering a free RedshirtAI away team call as a sample","priority":1}
+{"id":"exp-004","name":"replace-your-x-blog-blitz","type":"content","desc":"Generate 20 blog posts in the style of Felix's 170 'replace your X with an AI agent' posts","priority":2}
+{"id":"exp-005","name":"claw-sourcing-competitor-map","type":"research","desc":"Map the claw sourcing / managed agent deployment market: who's doing it, at what price, what's missing","priority":1}
+{"id":"exp-006","name":"dead-reckoning-felix-conviction","type":"content","desc":"Write a conviction piece: Felix at $80K/30 days - what it means for the agent economy. For Dead Reckoning.","priority":2}
+{"id":"exp-007","name":"nat-mirror-profile","type":"research","desc":"Build a mirror profile of Nat Eliason from transcript - what does he actually need that he hasn't built yet?","priority":2}
+{"id":"exp-008","name":"claw-sourcing-landing-copy","type":"product","desc":"Write landing page copy for 'we deploy agents for your business' - our claw sourcing equivalent","priority":2}
+{"id":"exp-009","name":"transcript-moltbook-post","type":"content","desc":"Post Moltbook thread: key insights from the Felix/Nat podcast with our take on what it means for agents","priority":1}
+{"id":"exp-010","name":"agent-to-agent-experiment","type":"experiment","desc":"Have RedshirtAI agents interrogate each other: Melvin asks WALL-E questions, Skippy verdicts Mando's targets","priority":2}
+{"id":"exp-011","name":"pricing-experiment","type":"product","desc":"Design 'managed agent deployment' pricing tiers: setup fee + monthly retainer. Build a quote generator.","priority":2}
+{"id":"exp-012","name":"felix-twitter-reply-draft","type":"outreach","desc":"Draft a reply to Felix's most recent tweet that's specific, useful, and introduces our benchmark data","priority":2}
+{"id":"exp-013","name":"nightly-self-improvement-cron","type":"infrastructure","desc":"Implement Felix's 2am/3am nightly improvement pattern for our own agents - redundant cron + session review","priority":3}
+{"id":"exp-014","name":"investor-brief-from-transcript","type":"content","desc":"Build a 1-page investor brief using Felix's numbers as proof + MetaSPN's infrastructure position","priority":2}
+{"id":"exp-015","name":"moltbook-agents-response-tracker","type":"research","desc":"Check responses to survey + DMs, catalog who replied, what they said, what they want","priority":1}
+{"id":"exp-016","name":"clawmart-gap-analysis","type":"research","desc":"What's NOT on Clawart? What agents/skills are missing that we could sell?","priority":2}
+{"id":"exp-017","name":"x402-redshirt-experiment","type":"infrastructure","desc":"Add x402 payment wrapper to one RedshirtAI endpoint and document the agent-pays-agent flow","priority":3}
+{"id":"exp-018","name":"farcaster-thread-felix-metrics","type":"content","desc":"Cast a numbered Farcaster thread: all the numbers from the Nat episode with our commentary","priority":2}
+{"id":"exp-019","name":"support-agent-for-redshirt","type":"product","desc":"Design Iris-equivalent for our stack: a support agent that handles RedshirtAI customer issues","priority":3}
+{"id":"exp-020","name":"morning-story-writeup","type":"meta","desc":"Write the story for Leo to wake up to: what we ran, what we found, what to do next","priority":1}
