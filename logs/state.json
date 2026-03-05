@@ -159,6 +159,17 @@
       "success": true,
       "completedAt": "2026-03-05T04:40:06.397Z",
       "artifacts": []
+    },
+    {
+      "id": "exp-016",
+      "name": "clawmart-gap-analysis",
+      "type": "research",
+      "summary": "Gap analysis + 5 product ideas generated",
+      "success": true,
+      "completedAt": "2026-03-05T04:40:20.013Z",
+      "artifacts": [
+        "/Users/leoguinan/overnight-experiments/output/exp-016-clawmart-gap-analysis.md"
+      ]
     }
   ],
   "inProgress": null
