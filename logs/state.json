@@ -128,6 +128,17 @@
       "success": false,
       "completedAt": "2026-03-05T04:39:45.614Z",
       "artifacts": []
+    },
+    {
+      "id": "exp-011",
+      "name": "pricing-experiment",
+      "type": "product",
+      "summary": "Pricing tiers designed",
+      "success": true,
+      "completedAt": "2026-03-05T04:40:00.793Z",
+      "artifacts": [
+        "/Users/leoguinan/overnight-experiments/output/exp-011-pricing-experiment.md"
+      ]
     }
   ],
   "inProgress": null
