@@ -71,3 +71,9 @@
 [2026-03-05T04:40:20.161Z] Queue: 3 remaining. Running: exp-013
 [2026-03-05T04:40:20.162Z] STARTING: exp-013 — nightly-self-improvement-cron
 [2026-03-05T04:40:20.162Z] COMPLETED: exp-013 — Not implemented — skipped
+[2026-03-05T04:40:20.192Z] Committed to git
+[2026-03-05T04:40:26.906Z] Queue: 2 remaining. Running: exp-017
+[2026-03-05T04:40:26.908Z] STARTING: exp-017 — x402-redshirt-experiment
+[2026-03-05T04:40:40.060Z] Queue: 2 remaining. Running: exp-017
+[2026-03-05T04:40:40.061Z] STARTING: exp-017 — x402-redshirt-experiment
+[2026-03-05T04:40:41.600Z] COMPLETED: exp-017 — x402 spec designed

@@ -188,6 +188,17 @@
       "success": true,
       "completedAt": "2026-03-05T04:40:20.162Z",
       "artifacts": []
+    },
+    {
+      "id": "exp-017",
+      "name": "x402-redshirt-experiment",
+      "type": "infrastructure",
+      "summary": "x402 spec designed",
+      "success": true,
+      "completedAt": "2026-03-05T04:40:41.600Z",
+      "artifacts": [
+        "/Users/leoguinan/overnight-experiments/output/exp-017-x402-redshirt-experiment.md"
+      ]
     }
   ],
   "inProgress": null
