@@ -10,3 +10,7 @@
 [2026-03-05T04:31:50.474Z] STARTING: exp-003 — free-sample-dm-blitz
 [2026-03-05T04:31:51.189Z] ERROR in exp-003: agents.filter is not a function
 [2026-03-05T04:31:51.190Z] COMPLETED: exp-003 — agents.filter is not a function
+[2026-03-05T04:31:51.230Z] Committed to git
+[2026-03-05T04:33:38.764Z] Queue: 17 remaining. Running: exp-005
+[2026-03-05T04:33:38.766Z] STARTING: exp-005 — claw-sourcing-competitor-map
+[2026-03-05T04:33:56.148Z] COMPLETED: exp-005 — Market map complete

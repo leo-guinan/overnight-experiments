@@ -30,6 +30,17 @@
       "success": false,
       "completedAt": "2026-03-05T04:31:51.190Z",
       "artifacts": []
+    },
+    {
+      "id": "exp-005",
+      "name": "claw-sourcing-competitor-map",
+      "type": "research",
+      "summary": "Market map complete",
+      "success": true,
+      "completedAt": "2026-03-05T04:33:56.148Z",
+      "artifacts": [
+        "/Users/leoguinan/overnight-experiments/output/exp-005-claw-sourcing-competitor-map.md"
+      ]
     }
   ],
   "inProgress": null
