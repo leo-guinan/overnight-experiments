@@ -170,6 +170,15 @@
       "artifacts": [
         "/Users/leoguinan/overnight-experiments/output/exp-016-clawmart-gap-analysis.md"
       ]
+    },
+    {
+      "id": "exp-018",
+      "name": "farcaster-thread-felix-metrics",
+      "type": "content",
+      "summary": "Not implemented — skipped",
+      "success": true,
+      "completedAt": "2026-03-05T04:40:20.094Z",
+      "artifacts": []
     }
   ],
   "inProgress": null
