@@ -108,6 +108,17 @@
         "/Users/leoguinan/overnight-experiments/output/exp-007-nat-mirror-profile.md",
         "/Users/leoguinan/moltbook-research/mirrors/NatEliason.md"
       ]
+    },
+    {
+      "id": "exp-008",
+      "name": "claw-sourcing-landing-copy",
+      "type": "product",
+      "summary": "Landing copy written",
+      "success": true,
+      "completedAt": "2026-03-05T04:39:41.208Z",
+      "artifacts": [
+        "/Users/leoguinan/overnight-experiments/output/exp-008-claw-sourcing-landing-copy.md"
+      ]
     }
   ],
   "inProgress": null

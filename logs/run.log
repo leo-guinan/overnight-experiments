@@ -38,3 +38,7 @@
 [2026-03-05T04:39:24.174Z] Queue: 11 remaining. Running: exp-007
 [2026-03-05T04:39:24.175Z] STARTING: exp-007 — nat-mirror-profile
 [2026-03-05T04:39:35.533Z] COMPLETED: exp-007 — Mirror profile built + saved
+[2026-03-05T04:39:35.576Z] Committed to git
+[2026-03-05T04:39:35.617Z] Queue: 10 remaining. Running: exp-008
+[2026-03-05T04:39:35.619Z] STARTING: exp-008 — claw-sourcing-landing-copy
+[2026-03-05T04:39:41.207Z] COMPLETED: exp-008 — Landing copy written
