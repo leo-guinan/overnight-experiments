@@ -34,3 +34,7 @@
 [2026-03-05T04:39:01.011Z] Queue: 12 remaining. Running: exp-006
 [2026-03-05T04:39:01.012Z] STARTING: exp-006 — dead-reckoning-felix-conviction
 [2026-03-05T04:39:24.086Z] COMPLETED: exp-006 — Conviction piece written + saved to newsletter drafts
+[2026-03-05T04:39:24.133Z] Committed to git
+[2026-03-05T04:39:24.174Z] Queue: 11 remaining. Running: exp-007
+[2026-03-05T04:39:24.175Z] STARTING: exp-007 — nat-mirror-profile
+[2026-03-05T04:39:35.533Z] COMPLETED: exp-007 — Mirror profile built + saved
