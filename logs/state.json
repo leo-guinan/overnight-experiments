@@ -179,6 +179,15 @@
       "success": true,
       "completedAt": "2026-03-05T04:40:20.094Z",
       "artifacts": []
+    },
+    {
+      "id": "exp-013",
+      "name": "nightly-self-improvement-cron",
+      "type": "infrastructure",
+      "summary": "Not implemented — skipped",
+      "success": true,
+      "completedAt": "2026-03-05T04:40:20.162Z",
+      "artifacts": []
     }
   ],
   "inProgress": null
