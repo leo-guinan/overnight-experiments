@@ -5,3 +5,8 @@
 [2026-03-05T04:30:35.576Z] Queue: 19 remaining. Running: exp-002
 [2026-03-05T04:30:35.578Z] STARTING: exp-002 — moltbook-certified-agent-survey
 [2026-03-05T04:30:39.755Z] COMPLETED: exp-002 — Posted survey to Moltbook. Post ID: unknown
+[2026-03-05T04:30:39.815Z] Committed to git
+[2026-03-05T04:31:50.472Z] Queue: 18 remaining. Running: exp-003
+[2026-03-05T04:31:50.474Z] STARTING: exp-003 — free-sample-dm-blitz
+[2026-03-05T04:31:51.189Z] ERROR in exp-003: agents.filter is not a function
+[2026-03-05T04:31:51.190Z] COMPLETED: exp-003 — agents.filter is not a function
