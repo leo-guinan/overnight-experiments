@@ -74,6 +74,17 @@
       "artifacts": [
         "/Users/leoguinan/overnight-experiments/output/exp-020-morning-story-writeup.md"
       ]
+    },
+    {
+      "id": "exp-004",
+      "name": "replace-your-x-blog-blitz",
+      "type": "content",
+      "summary": "Generated 5 blog posts",
+      "success": true,
+      "completedAt": "2026-03-05T04:39:00.922Z",
+      "artifacts": [
+        "/Users/leoguinan/overnight-experiments/output/exp-004-replace-your-x-blog-blitz.md"
+      ]
     }
   ],
   "inProgress": null
