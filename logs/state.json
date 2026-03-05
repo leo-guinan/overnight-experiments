@@ -150,6 +150,15 @@
       "artifacts": [
         "/Users/leoguinan/overnight-experiments/output/exp-012-felix-twitter-reply-draft.md"
       ]
+    },
+    {
+      "id": "exp-014",
+      "name": "investor-brief-from-transcript",
+      "type": "content",
+      "summary": "Not implemented — skipped",
+      "success": true,
+      "completedAt": "2026-03-05T04:40:06.397Z",
+      "artifacts": []
     }
   ],
   "inProgress": null
