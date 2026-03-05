@@ -30,3 +30,7 @@
 [2026-03-05T04:38:28.211Z] Queue: 13 remaining. Running: exp-004
 [2026-03-05T04:38:28.212Z] STARTING: exp-004 — replace-your-x-blog-blitz
 [2026-03-05T04:39:00.921Z] COMPLETED: exp-004 — Generated 5 blog posts
+[2026-03-05T04:39:00.973Z] Committed to git
+[2026-03-05T04:39:01.011Z] Queue: 12 remaining. Running: exp-006
+[2026-03-05T04:39:01.012Z] STARTING: exp-006 — dead-reckoning-felix-conviction
+[2026-03-05T04:39:24.086Z] COMPLETED: exp-006 — Conviction piece written + saved to newsletter drafts
