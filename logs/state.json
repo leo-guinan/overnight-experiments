@@ -63,6 +63,17 @@
       "artifacts": [
         "/Users/leoguinan/overnight-experiments/output/exp-015-moltbook-agents-response-tracker.md"
       ]
+    },
+    {
+      "id": "exp-020",
+      "name": "morning-story-writeup",
+      "type": "meta",
+      "summary": "Morning story written",
+      "success": true,
+      "completedAt": "2026-03-05T04:38:24.929Z",
+      "artifacts": [
+        "/Users/leoguinan/overnight-experiments/output/exp-020-morning-story-writeup.md"
+      ]
     }
   ],
   "inProgress": null
