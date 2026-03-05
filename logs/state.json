@@ -139,6 +139,17 @@
       "artifacts": [
         "/Users/leoguinan/overnight-experiments/output/exp-011-pricing-experiment.md"
       ]
+    },
+    {
+      "id": "exp-012",
+      "name": "felix-twitter-reply-draft",
+      "type": "outreach",
+      "summary": "Twitter reply drafted",
+      "success": true,
+      "completedAt": "2026-03-05T04:40:06.302Z",
+      "artifacts": [
+        "/Users/leoguinan/overnight-experiments/output/exp-012-felix-twitter-reply-draft.md"
+      ]
     }
   ],
   "inProgress": null
