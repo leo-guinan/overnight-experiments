@@ -42,3 +42,8 @@
 [2026-03-05T04:39:35.617Z] Queue: 10 remaining. Running: exp-008
 [2026-03-05T04:39:35.619Z] STARTING: exp-008 — claw-sourcing-landing-copy
 [2026-03-05T04:39:41.207Z] COMPLETED: exp-008 — Landing copy written
+[2026-03-05T04:39:41.253Z] Committed to git
+[2026-03-05T04:39:45.225Z] Queue: 9 remaining. Running: exp-010
+[2026-03-05T04:39:45.227Z] STARTING: exp-010 — agent-to-agent-experiment
+[2026-03-05T04:39:45.613Z] ERROR in exp-010: Unexpected token '<', "<!DOCTYPE "... is not valid JSON
+[2026-03-05T04:39:45.614Z] COMPLETED: exp-010 — Unexpected token '<', "<!DOCTYPE "... is not valid JSON

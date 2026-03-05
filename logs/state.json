@@ -119,6 +119,15 @@
       "artifacts": [
         "/Users/leoguinan/overnight-experiments/output/exp-008-claw-sourcing-landing-copy.md"
       ]
+    },
+    {
+      "id": "exp-010",
+      "name": "agent-to-agent-experiment",
+      "type": "experiment",
+      "summary": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+      "success": false,
+      "completedAt": "2026-03-05T04:39:45.614Z",
+      "artifacts": []
     }
   ],
   "inProgress": null
