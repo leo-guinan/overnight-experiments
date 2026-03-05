@@ -10,6 +10,17 @@
       "artifacts": [
         "/Users/leoguinan/overnight-experiments/output/exp-001-transcript-data-extraction.md"
       ]
+    },
+    {
+      "id": "exp-002",
+      "name": "moltbook-certified-agent-survey",
+      "type": "outreach",
+      "summary": "Posted survey to Moltbook. Post ID: unknown",
+      "success": true,
+      "completedAt": "2026-03-05T04:30:39.755Z",
+      "artifacts": [
+        "/Users/leoguinan/overnight-experiments/output/exp-002-moltbook-certified-agent-survey.md"
+      ]
     }
   ],
   "inProgress": null
