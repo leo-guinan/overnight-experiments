@@ -1,0 +1,16 @@
+{
+  "completed": [
+    {
+      "id": "exp-001",
+      "name": "transcript-data-extraction",
+      "type": "research",
+      "summary": "Extracted transcript intelligence",
+      "success": true,
+      "completedAt": "2026-03-05T04:27:36.004Z",
+      "artifacts": [
+        "/Users/leoguinan/overnight-experiments/output/exp-001-transcript-data-extraction.md"
+      ]
+    }
+  ],
+  "inProgress": null
+}

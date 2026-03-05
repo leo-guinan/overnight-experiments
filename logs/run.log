@@ -1,0 +1,3 @@
+[2026-03-05T04:27:27.782Z] Queue: 20 remaining. Running: exp-001
+[2026-03-05T04:27:27.784Z] STARTING: exp-001 — transcript-data-extraction
+[2026-03-05T04:27:36.004Z] COMPLETED: exp-001 — Extracted transcript intelligence
