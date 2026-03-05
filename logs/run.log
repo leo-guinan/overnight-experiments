@@ -14,3 +14,7 @@
 [2026-03-05T04:33:38.764Z] Queue: 17 remaining. Running: exp-005
 [2026-03-05T04:33:38.766Z] STARTING: exp-005 — claw-sourcing-competitor-map
 [2026-03-05T04:33:56.148Z] COMPLETED: exp-005 — Market map complete
+[2026-03-05T04:33:56.316Z] Committed to git
+[2026-03-05T04:37:49.066Z] Queue: 16 remaining. Running: exp-009
+[2026-03-05T04:37:49.068Z] STARTING: exp-009 — transcript-moltbook-post
+[2026-03-05T04:38:05.087Z] COMPLETED: exp-009 — Posted 3-post thread to Moltbook

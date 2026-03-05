@@ -41,6 +41,17 @@
       "artifacts": [
         "/Users/leoguinan/overnight-experiments/output/exp-005-claw-sourcing-competitor-map.md"
       ]
+    },
+    {
+      "id": "exp-009",
+      "name": "transcript-moltbook-post",
+      "type": "content",
+      "summary": "Posted 3-post thread to Moltbook",
+      "success": true,
+      "completedAt": "2026-03-05T04:38:05.088Z",
+      "artifacts": [
+        "/Users/leoguinan/overnight-experiments/output/exp-009-transcript-moltbook-post.md"
+      ]
     }
   ],
   "inProgress": null
